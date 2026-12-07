@@ -1,0 +1,116 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tradely – Practice Stock Trading</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+
+<header><div class="w top">
+  <a class="brand" href="#home" aria-label="Tradely home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d68f"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M12 44l14-14 9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 20h10v10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="logo">trade<b>ly</b></span>
+  </a>
+  <nav class="links" id="nav">
+    <a href="#home" data-p="home">Home</a>
+    <a href="#market" data-p="market">Market</a>
+    <a href="#portfolio" data-p="portfolio">Portfolio</a>
+    <a href="#learn" data-p="learn">Learn</a>
+    <a href="#contact" data-p="contact">Contact</a>
+  </nav>
+  <div class="cash" id="hdrCash" title="Virtual cash available">₦0</div>
+  <button class="burger" id="bg" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+<div class="tick" aria-hidden="true"><div class="tk" id="ticker"></div></div>
+
+<main>
+<!-- HOME -->
+<div class="page" id="p-home">
+  <section class="hero"><div class="in w">
+    <span class="pill">📈 PRACTICE WITH VIRTUAL MONEY</span>
+    <h1>Learn to trade <em>without the risk</em></h1>
+    <p>Start with ₦1,000,000 of virtual cash. Buy and sell simulated stocks, track your portfolio and build confidence before using real money.</p>
+    <a class="btn" href="#market">Start trading →</a><a class="btn ghost" href="#learn">How it works</a>
+    <div class="note">Simulation only. Prices are generated, not real market data.</div>
+  </div></section>
+  <div class="w">
+    <div class="stats"><div><small>Virtual cash</small><b id="hCash">₦0</b></div><div><small>Portfolio value</small><b id="hVal">₦0</b></div><div><small>Total profit / loss</small><b id="hPl">₦0</b></div><div><small>Stocks to trade</small><b id="hCnt">0</b></div></div>
+    <div class="two-col">
+      <div class="card2"><h3>🚀 Top gainers</h3><div id="gainers"></div></div>
+      <div class="card2"><h3>📉 Top losers</h3><div id="losers"></div></div>
+    </div>
+    <h2 class="sec">Explore sectors</h2>
+    <div class="cats" id="sectors"></div>
+    <section class="promo"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&h=600&q=70" alt="Cinema screen" loading="lazy" data-e="🎬"><div><span class="tag">GOOD PICKS</span><h2>Spot opportunities across the market</h2><p>From tech and farming to media and energy, browse 12 simulated companies, from steady performers to fast movers.</p><a class="btn" href="#market">Browse the market</a></div></section>
+  </div>
+</div>
+
+<!-- MARKET -->
+<div class="page" id="p-market"><div class="w">
+  <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1535320903710-d993d3d77d29?auto=format&fit=crop&w=1400&q=70')"><h1>Market</h1></div>
+  <div class="mtools"><input class="f" id="q" type="search" placeholder="Search by name or symbol" aria-label="Search stocks"><select class="f" id="sec" aria-label="Sector"></select><select class="f" id="sort" aria-label="Sort"><option value="sym">Symbol A–Z</option><option value="chg">Biggest movers</option><option value="up">Top gainers</option><option value="down">Top losers</option><option value="price">Highest price</option></select><button class="btn out" id="live" type="button" aria-pressed="true">⏸ Pause</button></div>
+  <div class="chips" id="wChips"><button class="chip on" data-w="all">All stocks</button><button class="chip" data-w="watch">★ Watchlist</button><button class="chip" data-w="held">My holdings</button></div>
+  <div class="slist" id="slist"></div>
+</div></div>
+
+<!-- PORTFOLIO -->
+<div class="page" id="p-portfolio"><div class="w">
+  <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=70')"><h1>My Portfolio</h1></div>
+  <div class="stats"><div><small>Total value</small><b id="pVal">₦0</b></div><div><small>Cash</small><b id="pCash">₦0</b></div><div><small>Invested</small><b id="pInv">₦0</b></div><div><small>Total profit / loss</small><b id="pPl">₦0</b></div></div>
+  <div class="two-col">
+    <div class="card2"><h3>Holdings</h3><div id="hold"></div></div>
+    <div class="card2"><h3>Allocation</h3><div id="alloc"></div></div>
+  </div>
+  <div class="card2"><div class="hrow"><h3>Order history</h3><button class="btn out sm" id="reset">Reset account</button></div><div id="hist"></div></div>
+</div></div>
+
+<!-- LEARN -->
+<div class="page" id="p-learn"><div class="w">
+  <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=70')"><h1>Learn to Trade</h1></div>
+  <div class="two"><div><h2>Practice first, invest wisely</h2><p>Tradely is a safe place to understand how buying and selling works. Every trade uses virtual money and simulated prices, so you can experiment freely.</p><p>Try building a mix of companies, watch how prices move and see how fees and timing affect your results.</p><a class="btn" href="#market">Place your first trade</a></div>
+  <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=900&h=675&q=70" alt="Stock chart on a screen" loading="lazy" data-e="📈"></div>
+  <h2 class="sec">Key ideas</h2>
+  <div class="trio">
+    <div><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&h=420&q=70" alt="Handshake" loading="lazy" data-e="🤝"><h3>What is a stock?</h3><p>A share is a small piece of ownership in a company. If the company does well, the share can rise in value.</p></div>
+    <div><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&h=420&q=70" alt="Different shops" loading="lazy" data-e="🧺"><h3>Diversify</h3><p>Spreading money across sectors can reduce the damage if one company falls.</p></div>
+    <div><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&h=420&q=70" alt="Careful planning" loading="lazy" data-e="🛡️"><h3>Manage risk</h3><p>Prices go down as well as up. Only invest money you can afford to lose.</p></div>
+  </div>
+  <div class="warn"><b>Important:</b> Tradely is an educational simulation. It is not a broker, does not use real market data and does not give financial advice. Real investing involves risk of loss. Talk to a licensed adviser before investing real money.</div>
+</div></div>
+
+<!-- CONTACT -->
+<div class="page" id="p-contact"><div class="w">
+  <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=1400&q=70')"><h1>Contact us</h1></div>
+  <div class="cgrid"><img class="cimg" src="https://images.unsplash.com/photo-1556745757-8d76bdb6984b?auto=format&fit=crop&w=900&h=675&q=70" alt="Friendly support" loading="lazy" data-e="💬">
+    <div class="card2"><h3>Say hello</h3><input class="f" id="cn" placeholder="Your name"><textarea class="f" id="ct" rows="4" placeholder="How can we help?"></textarea><button class="btn" id="cs">Send email</button><p class="sub">Or write to <a href="mailto:hello@tradely.example">hello@tradely.example</a></p></div></div>
+</div></div>
+</main>
+
+<footer><div class="w">
+  <div class="fg">
+    <div><a class="brand" href="#home"><span class="logo">trade<b>ly</b></span></a><p>Practice trading with virtual money.</p></div>
+    <div><h4>Trade</h4><a href="#market">Market</a><a href="#portfolio">Portfolio</a></div>
+    <div><h4>Company</h4><a href="#learn">Learn</a><a href="#contact">Contact</a></div>
+    <div><h4>Get in touch</h4><a href="mailto:hello@tradely.example">hello@tradely.example</a></div>
+  </div>
+  <div class="copy">© <span id="yr"></span> Tradely. Educational simulation only: no real money, no real market data, not financial advice. Companies shown are fictional.</div>
+</div></footer>
+
+<!-- TRADE MODAL -->
+<div class="modal" id="tm" hidden><div class="mbox" role="dialog" aria-modal="true" aria-label="Trade"><button class="x" id="tx" aria-label="Close">×</button>
+  <div class="mh"><div class="logo2" id="tLogo"></div><div><h2 id="tName"></h2><small id="tSub"></small></div><button class="star" id="tStar" aria-label="Toggle watchlist">☆</button></div>
+  <div class="px"><b id="tPrice"></b><span id="tChg"></span></div>
+  <svg class="chart" id="chart" viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="Price chart"></svg>
+  <div class="rng" id="rng"><button data-r="40">Short</button><button data-r="100" class="on">Medium</button><button data-r="200">Long</button></div>
+  <p class="about" id="tAbout"></p>
+  <div class="seg" id="side"><button class="on" data-sd="buy">Buy</button><button data-sd="sell">Sell</button></div>
+  <div class="qrow"><button class="qb" id="qm" aria-label="Fewer">−</button><input id="qty" type="number" min="1" step="1" value="1" aria-label="Shares"><button class="qb" id="qp" aria-label="More">+</button><button class="qb mx" id="qmax">Max</button></div>
+  <div class="est"><div><span>Shares price</span><b id="eSub">₦0</b></div><div><span>Fee (0.2%)</span><b id="eFee">₦0</b></div><div class="tot"><span id="eLbl">Total cost</span><b id="eTot">₦0</b></div><div><span id="eHave"></span><b id="eHaveV"></b></div></div>
+  <p class="err" id="tErr"></p><button class="btn go" id="place">Place buy order</button>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
